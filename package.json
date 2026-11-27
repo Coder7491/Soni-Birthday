@@ -1,0 +1,20 @@
+{
+  "name": "soni-birthday-celebration",
+  "version": "1.0.0",
+  "description": "Interactive 21st Birthday Celebration Web App for Soni (DOB: 12 December 2005)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify.mjs"
+  },
+  "keywords": [
+    "birthday",
+    "celebration",
+    "interactive",
+    "soni"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
