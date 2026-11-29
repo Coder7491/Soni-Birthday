@@ -1,4 +1,4 @@
-# Happy Birthday Soni (12 December 2005) 💖
+# Happy Birthday Soni (12 December 2004) 💖
 
 The entire interactive birthday celebration website (HTML, CSS, JavaScript, animations, 9 games, 50 Shayaris, Happy Birthday Song, and both photos) is bundled into **one single self-contained file**: **`index.html`**!
 
