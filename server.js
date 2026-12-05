@@ -26,6 +26,8 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.mp4': 'video/mp4',
+  '.mp3': 'audio/mpeg',
+  '.mpeg': 'audio/mpeg',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2'
 };
