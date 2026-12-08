@@ -3614,7 +3614,7 @@
 
       .memories-top-split {
         display: grid;
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
         gap: 1.5rem;
         align-items: start;
         margin-bottom: 1.75rem;
@@ -3652,59 +3652,466 @@
       .album-spotlight-stage {
         position: relative;
         width: 100%;
-        aspect-ratio: 4 / 3;
-        max-height: 390px;
-        border-radius: 16px;
+        padding: 11px 14px 12px;
+        border-radius: 15px;
+        border: 2px solid rgba(255, 217, 125, 0.78);
+        background: linear-gradient(
+          145deg,
+          #58103e 0%,
+          #2c061d 55%,
+          #470c32 100%
+        );
+        box-shadow:
+          0 16px 34px rgba(10, 1, 7, 0.65),
+          inset 0 0 0 2px rgba(255, 217, 125, 0.24);
         overflow: hidden;
-        border: 2px solid rgba(255, 217, 125, 0.65);
-        background: rgba(20, 4, 15, 0.92);
+        perspective: 1200px;
+      }
+
+      .album-spotlight-stage::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 11px;
+        border: 1px dashed rgba(255, 217, 125, 0.32);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .spotlight-book-spread {
+        --book-spine-x: 39%;
+        --book-fold-mid: 0.8;
+        --book-fold-end: 0.64;
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 0.78fr 1.22fr;
+        min-height: 315px;
+        border-radius: 8px;
+        background: #fff8f5;
+        box-shadow:
+          -3px 0 0 #eddbe4,
+          -6px 0 0 #d8bfcc,
+          3px 0 0 #eddbe4,
+          6px 0 0 #d8bfcc,
+          0 10px 26px rgba(12, 2, 9, 0.55);
+        overflow: hidden;
+        perspective: 1600px;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .book-leaf {
+        position: relative;
+        padding: 0.85rem 0.75rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #4f0c33;
+      }
+
+      .book-leaf-left {
+        background: linear-gradient(
+          90deg,
+          #fff5f8 0%,
+          #fff9fb 76%,
+          #f1d8e5 97%,
+          #d7b4c7 100%
+        );
+        border-right: 1px solid rgba(130, 32, 82, 0.22);
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .book-leaf-right {
+        background: linear-gradient(
+          90deg,
+          #d9b7c9 0%,
+          #f3dce7 4%,
+          #fffafb 22%,
+          #fff6f9 100%
+        );
         cursor: zoom-in;
+      }
+
+      .book-leaf-spine {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 39%;
+        width: 14px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          rgba(78, 13, 50, 0.04) 0%,
+          rgba(78, 13, 50, 0.36) 50%,
+          rgba(78, 13, 50, 0.04) 100%
+        );
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .book-ribbon-mark {
+        position: absolute;
+        top: 0;
+        right: 12px;
+        width: 16px;
+        height: 30px;
+        background: linear-gradient(180deg, #ff4796, #be185d);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+        box-shadow: 0 3px 6px rgba(120, 15, 65, 0.32);
+        pointer-events: none;
+      }
+
+      .book-leaf-crest {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #9d174d;
+        border-bottom: 1px solid rgba(190, 24, 93, 0.22);
+        padding-bottom: 0.28rem;
+        margin-top: 0.35rem;
+      }
+
+      .book-prev-peek-wrap {
+        width: 88%;
+        max-width: 165px;
+        aspect-ratio: 3 / 4;
+        margin: 0.35rem auto;
+        padding: 5px 5px 14px;
+        background: #ffffff;
+        border: 1.5px solid rgba(212, 163, 68, 0.68);
+        border-radius: 6px;
+        box-shadow: 0 6px 14px rgba(72, 16, 54, 0.22);
+        transform: rotate(-2deg);
+      }
+
+      .book-prev-peek-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+        display: block;
+        border-radius: 3px;
+      }
+
+      .book-leaf-quote {
+        margin: 0.2rem 0;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        line-height: 1.45;
+        color: #6b1144;
+        font-style: italic;
+      }
+
+      .book-leaf-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #9d174d;
+        opacity: 0.88;
+      }
+
+      .book-photo-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #831843;
+        margin-bottom: 0.4rem;
+      }
+
+      .book-photo-mat {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 1.5px solid rgba(212, 163, 68, 0.7);
+        box-shadow: 0 6px 16px rgba(68, 12, 46, 0.16);
+        min-height: 215px;
+        max-height: 280px;
+        overflow: hidden;
       }
 
       .album-spotlight-img {
         width: 100%;
         height: 100%;
+        max-height: 266px;
         object-fit: contain;
+        border-radius: 4px;
         display: block;
+      }
+
+      .book-turn-shadow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 5;
+        background: linear-gradient(
+          90deg,
+          rgba(36, 4, 22, 0.08) 0%,
+          rgba(36, 4, 22, 0.42) 48%,
+          rgba(36, 4, 22, 0.14) 100%
+        );
+      }
+
+      .spotlight-book-spread.turning-next .book-turn-shadow,
+      .spotlight-book-spread.turning-prev .book-turn-shadow {
+        animation: bookCastShadow 0.68s ease-in-out;
+      }
+
+      .book-turn-overlay {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--book-spine-x, 39%);
+        width: calc(100% - var(--book-spine-x, 39%));
+        pointer-events: none;
+        opacity: 0;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        will-change: transform, opacity;
+        z-index: 6;
+      }
+
+      .book-turn-face {
+        position: absolute;
+        inset: 0;
+        padding: 0.75rem 0.7rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+      }
+
+      .book-turn-front {
+        background: linear-gradient(
+          90deg,
+          #d9b7c9 0%,
+          #f3dce7 4%,
+          #fffafb 22%,
+          #fff6f9 100%
+        );
+        border-left: 1px solid rgba(130, 32, 82, 0.25);
+        box-shadow: -8px 0 22px rgba(48, 8, 30, 0.28);
+      }
+
+      .book-turn-mat {
+        width: 100%;
+        height: 82%;
+        padding: 6px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 1.5px solid rgba(212, 163, 68, 0.72);
+        box-shadow: 0 6px 14px rgba(68, 12, 46, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .book-turn-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+        display: block;
+      }
+
+      .book-turn-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(
+          90deg,
+          #fff5f8 0%,
+          #fff9fb 76%,
+          #eed4e1 98%,
+          #d7b4c7 100%
+        );
+        border-right: 1px solid rgba(130, 32, 82, 0.25);
+        box-shadow: 8px 0 22px rgba(48, 8, 30, 0.28);
+        align-items: center;
+        text-align: center;
+        color: #7a1045;
+      }
+
+      .book-turn-back-deco {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 1rem 0.9rem;
+        border-radius: 12px;
+        border: 1px dashed rgba(212, 163, 68, 0.55);
+        background: rgba(255, 255, 255, 0.65);
+        font-family: var(--font-display);
+      }
+
+      .book-turn-back-deco span {
+        font-size: 1.75rem;
+      }
+
+      .book-turn-sheen {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          105deg,
+          rgba(255, 255, 255, 0) 20%,
+          rgba(255, 255, 255, 0.38) 50%,
+          rgba(55, 8, 35, 0.16) 88%
+        );
+      }
+
+      .spotlight-book-spread.turning-next .book-turn-overlay {
+        animation: bookLeafTurnNext 0.68s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      }
+
+      .spotlight-book-spread.turning-prev .book-turn-overlay {
+        animation: bookLeafTurnPrev 0.68s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      }
+
+      @keyframes bookCastShadow {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        46% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes bookLeafTurnNext {
+        0% {
+          opacity: 1;
+          transform: rotateY(0deg) skewY(0deg) scaleX(1);
+        }
+        25% {
+          opacity: 1;
+          transform: rotateY(-38deg) skewY(-2.4deg) scaleX(0.98);
+        }
+        50% {
+          opacity: 1;
+          transform: rotateY(-90deg) skewY(-3.4deg) scaleX(0.95);
+        }
+        78% {
+          opacity: 1;
+          transform: rotateY(-142deg) skewY(-1.6deg) scaleX(var(--book-fold-mid, 0.78));
+        }
+        94% {
+          opacity: 0.96;
+          transform: rotateY(-174deg) skewY(-0.3deg) scaleX(var(--book-fold-end, 0.64));
+        }
+        100% {
+          opacity: 0;
+          transform: rotateY(-180deg) skewY(0deg) scaleX(var(--book-fold-end, 0.64));
+        }
+      }
+
+      @keyframes bookLeafTurnPrev {
+        0% {
+          opacity: 0.96;
+          transform: rotateY(-180deg) skewY(0deg) scaleX(var(--book-fold-end, 0.64));
+        }
+        22% {
+          opacity: 1;
+          transform: rotateY(-142deg) skewY(1.8deg) scaleX(var(--book-fold-mid, 0.78));
+        }
+        50% {
+          opacity: 1;
+          transform: rotateY(-90deg) skewY(3.4deg) scaleX(0.95);
+        }
+        78% {
+          opacity: 1;
+          transform: rotateY(-36deg) skewY(2deg) scaleX(0.98);
+        }
+        95% {
+          opacity: 1;
+          transform: rotateY(-4deg) skewY(0.2deg) scaleX(1);
+        }
+        100% {
+          opacity: 0;
+          transform: rotateY(0deg) skewY(0deg) scaleX(1);
+        }
+      }
+
+      @keyframes bookLeafMobileNext {
+        0% {
+          opacity: 1;
+          transform: rotateY(0deg) skewY(0deg);
+        }
+        45% {
+          opacity: 1;
+          transform: rotateY(-56deg) skewY(-2.5deg);
+        }
+        100% {
+          opacity: 0;
+          transform: rotateY(-112deg) skewY(-1deg);
+        }
+      }
+
+      @keyframes bookLeafMobilePrev {
+        0% {
+          opacity: 0.85;
+          transform: rotateY(-108deg) skewY(2deg);
+        }
+        55% {
+          opacity: 1;
+          transform: rotateY(-46deg) skewY(2.2deg);
+        }
+        100% {
+          opacity: 0;
+          transform: rotateY(0deg) skewY(0deg);
+        }
       }
 
       .album-nav-arrow {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        width: 38px;
-        height: 38px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 217, 125, 0.7);
-        background: rgba(29, 5, 22, 0.78);
+        border: 1.5px solid rgba(255, 217, 125, 0.88);
+        background: rgba(54, 10, 38, 0.88);
         color: var(--gold-bright);
-        font-size: 1.35rem;
+        font-size: 1.25rem;
         line-height: 1;
         display: grid;
         place-items: center;
         cursor: pointer;
-        z-index: 3;
+        z-index: 7;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       }
 
       .album-nav-arrow.prev {
-        left: 10px;
+        left: 6px;
       }
 
       .album-nav-arrow.next {
-        right: 10px;
+        right: 6px;
       }
 
       .album-counter-badge {
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        padding: 0.25rem 0.65rem;
+        padding: 0.16rem 0.54rem;
         border-radius: 999px;
-        background: rgba(24, 4, 18, 0.85);
-        border: 1px solid rgba(255, 217, 125, 0.55);
-        color: var(--gold-bright);
+        background: rgba(157, 23, 77, 0.14);
+        border: 1px solid rgba(190, 24, 93, 0.35);
+        color: #831843;
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         font-weight: 700;
         pointer-events: none;
       }
@@ -3725,36 +4132,209 @@
         margin-bottom: 0.95rem;
       }
 
+      .album-book {
+        position: relative;
+        padding: 1.15rem;
+        border-radius: 22px;
+        background: linear-gradient(
+          155deg,
+          rgba(70, 14, 48, 0.94),
+          rgba(29, 5, 22, 0.96)
+        );
+        border: 2px solid rgba(255, 217, 125, 0.52);
+        box-shadow:
+          0 18px 42px rgba(14, 2, 10, 0.55),
+          inset 0 0 0 1px rgba(255, 194, 226, 0.16);
+      }
+
+      .album-book-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding-bottom: 0.85rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px dashed rgba(255, 217, 125, 0.35);
+      }
+
+      .album-book-heading {
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        letter-spacing: 0.01em;
+      }
+
       .album-thumbs-grid {
+        position: relative;
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.65rem;
+        perspective: 1200px;
+      }
+
+      .album-thumbs-grid.has-spine::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 50%;
+        width: 10px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 217, 125, 0.16),
+          rgba(255, 217, 125, 0.55),
+          rgba(255, 217, 125, 0.16)
+        );
+        box-shadow: 0 0 14px rgba(255, 217, 125, 0.25);
+        pointer-events: none;
+      }
+
+      .album-thumbs-grid.wall-mode {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.8rem;
+        gap: 1rem 0.9rem;
+      }
+
+      .album-thumbs-grid.flip-next .album-book-page:last-child {
+        transform-origin: left center;
+        animation: albumFlipNext 0.56s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+
+      .album-thumbs-grid.flip-prev .album-book-page:first-child {
+        transform-origin: right center;
+        animation: albumFlipPrev 0.56s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+
+      @keyframes albumFlipNext {
+        0% {
+          opacity: 0.25;
+          transform: rotateY(42deg) skewY(1.5deg);
+        }
+        55% {
+          opacity: 0.92;
+          transform: rotateY(10deg) skewY(0.5deg);
+        }
+        100% {
+          opacity: 1;
+          transform: rotateY(0deg) skewY(0deg);
+        }
+      }
+
+      @keyframes albumFlipPrev {
+        0% {
+          opacity: 0.25;
+          transform: rotateY(-42deg) skewY(-1.5deg);
+        }
+        55% {
+          opacity: 0.92;
+          transform: rotateY(-10deg) skewY(-0.5deg);
+        }
+        100% {
+          opacity: 1;
+          transform: rotateY(0deg) skewY(0deg);
+        }
+      }
+
+      .album-book-page {
+        background: linear-gradient(
+          165deg,
+          #fff7fa 0%,
+          #fdeaf4 100%
+        );
+        border: 1.5px solid rgba(212, 163, 68, 0.55);
+        border-radius: 16px;
+        padding: 0.9rem 0.85rem 1rem;
+        box-shadow:
+          inset 0 0 22px rgba(190, 24, 93, 0.08),
+          0 8px 20px rgba(14, 2, 10, 0.35);
+      }
+
+      .album-page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #7a1045;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.42rem;
+        border-bottom: 1px dashed rgba(157, 23, 77, 0.32);
+      }
+
+      .album-page-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem 0.75rem;
       }
 
       .album-thumb-btn {
         position: relative;
         width: 100%;
-        aspect-ratio: 3 / 4;
-        padding: 0;
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1.5px solid rgba(255, 160, 208, 0.35);
-        background: rgba(40, 8, 28, 0.88);
+        padding: 7px 7px 32px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(255, 217, 125, 0.58);
+        background: linear-gradient(180deg, #fff9fc 0%, #ffe6f2 100%);
+        box-shadow: 0 8px 18px rgba(15, 2, 11, 0.42);
         cursor: pointer;
+        display: flex;
+        flex-direction: column;
         transition:
-          transform 0.16s ease,
+          transform 0.18s ease,
           border-color 0.2s ease,
           box-shadow 0.2s ease;
+        transform-origin: center center;
+      }
+
+      .album-thumb-btn:nth-child(odd) {
+        transform: rotate(-1.4deg);
+      }
+
+      .album-thumb-btn:nth-child(even) {
+        transform: rotate(1.3deg);
+      }
+
+      .album-thumb-btn:nth-child(3n) {
+        transform: rotate(-0.8deg);
       }
 
       .album-thumb-btn:hover {
-        transform: translateY(-2px);
-        border-color: var(--pink-bright);
+        transform: translateY(-4px) rotate(0deg) scale(1.02);
+        border-color: var(--pink-hot);
+        z-index: 2;
       }
 
       .album-thumb-btn.active-thumb {
-        border: 2px solid var(--gold-bright);
-        box-shadow: 0 0 18px rgba(255, 217, 125, 0.42);
+        transform: scale(1.02) rotate(0deg);
+        border: 2.5px solid var(--pink-hot);
+        box-shadow:
+          0 0 0 3px rgba(255, 217, 125, 0.55),
+          0 12px 24px rgba(255, 71, 150, 0.4);
+        z-index: 3;
+      }
+
+      .album-thumb-tape {
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        width: 44px;
+        height: 12px;
+        transform: translateX(-50%) rotate(-2deg);
+        border-radius: 3px;
+        background: rgba(255, 194, 226, 0.72);
+        border: 1px solid rgba(255, 217, 125, 0.45);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .album-thumb-img-wrap {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border-radius: 5px;
+        overflow: hidden;
+        background: #2b071e;
       }
 
       .album-thumb-img {
@@ -3765,23 +4345,66 @@
         display: block;
       }
 
-      .album-thumb-num {
+      .album-thumb-caption {
         position: absolute;
-        bottom: 6px;
-        left: 6px;
-        padding: 0.15rem 0.48rem;
-        border-radius: 999px;
-        background: rgba(24, 4, 18, 0.82);
-        border: 1px solid rgba(255, 217, 125, 0.45);
-        color: var(--gold-bright);
-        font-family: var(--font-mono);
+        left: 8px;
+        right: 8px;
+        bottom: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem;
+        color: #5b0d3b;
+        font-family: var(--font-display);
         font-size: 0.72rem;
         font-weight: 700;
         pointer-events: none;
       }
 
+      .album-thumb-caption > span:first-child {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .album-thumb-num {
+        flex-shrink: 0;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        padding: 0.08rem 0.42rem;
+        border-radius: 999px;
+        background: rgba(255, 71, 150, 0.14);
+        color: #7a1045;
+      }
+
+      .album-page-dots {
+        margin-top: 0.9rem;
+        display: flex;
+        justify-content: center;
+        gap: 0.42rem;
+        flex-wrap: wrap;
+      }
+
+      .album-page-chip {
+        border: 1px solid rgba(255, 217, 125, 0.35);
+        background: rgba(45, 7, 32, 0.75);
+        color: var(--text-secondary);
+        border-radius: 999px;
+        padding: 0.24rem 0.62rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .album-page-chip.active-page {
+        background: linear-gradient(135deg, var(--pink-hot), #c026d3);
+        color: #ffffff;
+        border-color: var(--gold-bright);
+      }
+
       .album-pagination {
-        margin-top: 1.15rem;
+        margin-top: 0.85rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -3789,7 +4412,7 @@
         flex-wrap: wrap;
       }
 
-      /* Fullscreen Photo Lightbox */
+      /* Fullscreen Hardcover Book Lightbox */
       .album-lightbox-backdrop {
         position: fixed;
         inset: 0;
@@ -3799,27 +4422,83 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.9rem;
-        padding: 1rem;
+        gap: 0.85rem;
+        padding: 0.9rem;
+        user-select: none;
+        -webkit-user-select: none;
       }
 
       .album-lightbox-frame {
         position: relative;
-        max-width: min(92vw, 900px);
-        max-height: 76vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: min(94vw, 940px);
+        padding: 12px 15px;
+        border-radius: 18px;
+        border: 2px solid rgba(255, 217, 125, 0.82);
+        background: linear-gradient(
+          145deg,
+          #58103e 0%,
+          #2c061d 55%,
+          #470c32 100%
+        );
+        box-shadow:
+          0 22px 54px rgba(0, 0, 0, 0.72),
+          inset 0 0 0 2px rgba(255, 217, 125, 0.24);
+        display: block;
+        perspective: 1300px;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .album-lightbox-frame::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 13px;
+        border: 1px dashed rgba(255, 217, 125, 0.34);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .lightbox-book-spread {
+        --book-spine-x: 40%;
+        --book-fold-mid: 0.82;
+        --book-fold-end: 0.67;
+        grid-template-columns: 0.8fr 1.2fr;
+        min-height: min(70vh, 540px);
+      }
+
+      .lightbox-book-spread .book-leaf-spine {
+        left: 40%;
+      }
+
+      .lightbox-book-spread .book-prev-peek-wrap {
+        width: 86%;
+        max-width: 245px;
+        max-height: min(38vh, 305px);
+        padding: 6px 6px 18px;
+        transform: rotate(-1.5deg);
+      }
+
+      .lightbox-book-spread .book-leaf-right {
+        cursor: default;
+      }
+
+      .lightbox-photo-mat {
+        min-height: min(50vh, 380px);
+        max-height: min(60vh, 470px);
+        padding: 8px;
       }
 
       .album-lightbox-img {
-        max-width: min(92vw, 900px);
-        max-height: 74vh;
-        border-radius: 16px;
-        border: 2px solid var(--gold-bright);
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+        width: 100%;
+        height: 100%;
+        max-height: min(56vh, 450px);
+        border-radius: 6px;
         object-fit: contain;
         display: block;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
       }
 
       .album-lightbox-close {
@@ -3884,8 +4563,86 @@
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
         .album-thumbs-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .album-thumbs-grid.has-spine::after {
+          display: none;
+        }
+        .album-thumbs-grid.wall-mode {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.55rem;
+          gap: 0.75rem 0.6rem;
+        }
+        .album-book {
+          padding: 0.8rem;
+        }
+        .album-page-grid {
+          gap: 0.65rem 0.55rem;
+        }
+        .album-spotlight-stage {
+          padding: 7px 8px 8px;
+        }
+        .spotlight-book-spread {
+          --book-spine-x: 34%;
+          --book-fold-mid: 0.72;
+          --book-fold-end: 0.52;
+          grid-template-columns: 0.68fr 1.32fr;
+          min-height: 235px;
+        }
+        .book-leaf-spine {
+          left: 34%;
+        }
+        .book-leaf {
+          padding: 0.55rem 0.48rem;
+        }
+        .book-prev-peek-wrap {
+          width: 88%;
+          max-width: 98px;
+        }
+        .book-leaf-quote {
+          font-size: 0.66rem;
+          line-height: 1.32;
+        }
+        .book-photo-mat {
+          min-height: 165px;
+          max-height: 220px;
+        }
+        .album-spotlight-img {
+          max-height: 206px;
+        }
+        .album-lightbox-frame {
+          padding: 8px 9px;
+        }
+        .lightbox-book-spread {
+          --book-spine-x: 0%;
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .lightbox-book-spread .book-turn-overlay {
+          left: 0;
+          width: 100%;
+        }
+        .lightbox-book-spread.turning-next .book-turn-overlay {
+          animation: bookLeafMobileNext 0.52s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+        .lightbox-book-spread.turning-prev .book-turn-overlay {
+          animation: bookLeafMobilePrev 0.52s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+        .lightbox-book-spread .book-leaf-left {
+          padding: 0.55rem 0.7rem;
+          border-right: none;
+          border-bottom: 1.5px solid rgba(157, 23, 77, 0.25);
+        }
+        .lightbox-book-spread .book-prev-peek-wrap,
+        .lightbox-book-spread .book-leaf-spine {
+          display: none;
+        }
+        .lightbox-photo-mat {
+          min-height: 210px;
+          max-height: 52vh;
+        }
+        .album-lightbox-img {
+          max-height: 48vh;
         }
         .photo-picker-strip {
           gap: 0.45rem;
@@ -4652,7 +5409,7 @@
 
             <div class="album-spotlight-card">
               <div class="section-heading" style="margin-bottom: 0.25rem">
-                <p class="eyebrow">✨ INTERACTIVE SLIDESHOW • 46 MEMORIES</p>
+                <p class="eyebrow">📖 HARDCOVER BOOK ALBUM • 46 MEMORIES</p>
                 <h3 id="album-spotlight-title" style="margin: 0; color: var(--gold-bright); font-family: var(--font-display)">
                   सोनी की यादगार तस्वीर #1
                 </h3>
@@ -4660,23 +5417,72 @@
               <div
                 class="album-spotlight-stage"
                 id="album-spotlight-stage"
-                role="button"
-                tabindex="0"
-                aria-label="बड़ी स्क्रीन में फ़ोटो खोलें"
+                role="region"
+                aria-label="सोनी की 46 तस्वीरों की एल्बम किताब"
               >
-                <button type="button" id="album-prev-btn" class="album-nav-arrow prev" aria-label="पिछली तस्वीर">
+                <button type="button" id="album-prev-btn" class="album-nav-arrow prev" aria-label="पिछला पन्ना">
                   ‹
                 </button>
-                <img
-                  id="album-spotlight-img"
-                  class="album-spotlight-img"
-                  alt="सोनी की यादगार तस्वीर"
-                  decoding="async"
-                />
-                <button type="button" id="album-next-btn" class="album-nav-arrow next" aria-label="अगली तस्वीर">
+                <div class="spotlight-book-spread" id="spotlight-book-spread">
+                  <div class="book-leaf book-leaf-left" id="book-leaf-left" title="पिछला पन्ना देखने के लिए क्लिक करें">
+                    <span class="book-ribbon-mark" aria-hidden="true"></span>
+                    <div class="book-leaf-crest">Soni • 12 Dec</div>
+                    <div class="book-prev-peek-wrap">
+                      <img
+                        id="book-prev-peek-img"
+                        class="book-prev-peek-img"
+                        alt="पिछला पन्ना झलक"
+                        decoding="async"
+                      />
+                    </div>
+                    <p class="book-leaf-quote" id="book-leaf-quote">
+                      “हर पन्ने पर आपकी मुस्कान और प्यारी यादें सजी हैं ✨💖”
+                    </p>
+                    <div class="book-leaf-footer">
+                      <span id="book-left-page-no">पन्ना 1</span>
+                      <span>🌹</span>
+                    </div>
+                  </div>
+                  <div class="book-leaf book-leaf-right" id="book-leaf-right" title="बड़ी स्क्रीन में देखने के लिए क्लिक करें">
+                    <div class="book-photo-header">
+                      <span id="book-right-caption">अनमोल पल #1</span>
+                      <span class="album-counter-badge" id="album-counter-badge">1 / 46</span>
+                    </div>
+                    <div class="book-photo-mat">
+                      <img
+                        id="album-spotlight-img"
+                        class="album-spotlight-img"
+                        alt="सोनी की यादगार तस्वीर"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="book-leaf-footer" style="margin-top: 0.35rem">
+                      <span>🔍 क्लिक कर ज़ूम करें</span>
+                      <span id="book-right-page-no">पन्ना 2</span>
+                    </div>
+                  </div>
+                  <div class="book-leaf-spine" aria-hidden="true"></div>
+                  <div class="book-turn-shadow" aria-hidden="true"></div>
+                  <div class="book-turn-overlay" id="book-turn-overlay" aria-hidden="true">
+                    <div class="book-turn-face book-turn-front">
+                      <div class="book-turn-mat">
+                        <img id="book-turn-front-img" class="book-turn-img" alt="" decoding="async" />
+                      </div>
+                      <div class="book-turn-sheen"></div>
+                    </div>
+                    <div class="book-turn-face book-turn-back">
+                      <div class="book-turn-back-deco">
+                        <span>📖</span>
+                        <strong>Soni’s Memories</strong>
+                        <small>💖 यादों की किताब</small>
+                      </div>
+                      <div class="book-turn-sheen"></div>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" id="album-next-btn" class="album-nav-arrow next" aria-label="अगला पन्ना">
                   ›
                 </button>
-                <span class="album-counter-badge" id="album-counter-badge">1 / 46</span>
               </div>
               <div class="album-controls-row">
                 <button type="button" id="album-slideshow-btn" class="btn btn-primary btn-sm">
@@ -4693,7 +5499,7 @@
           </div>
 
           <div class="album-thumbs-header">
-            <span class="hud-pill">📸 कुल तस्वीरें: <strong id="album-total-count">46</strong></span>
+            <span class="hud-pill">📖 यादों का एल्बम बुक • <strong id="album-total-count">46</strong> तस्वीरें</span>
             <div class="album-controls-row">
               <button type="button" id="album-toggle-all-btn" class="btn btn-ghost btn-sm">
                 🖼️ सभी 46 एक साथ देखें
@@ -4701,15 +5507,24 @@
             </div>
           </div>
 
-          <div class="album-thumbs-grid" id="album-thumbs-grid" aria-label="यादों का फ़ोटो एल्बम"></div>
+          <div class="album-book" id="album-book">
+            <div class="album-book-banner">
+              <span class="album-book-heading">✨ सोनी की 46 यादगार तस्वीरें • पोलरॉइड एल्बम</span>
+              <span class="hud-pill" id="album-book-spread-label">एल्बम पन्ना 1–2</span>
+            </div>
+
+            <div class="album-thumbs-grid has-spine" id="album-thumbs-grid" aria-label="यादों का फ़ोटो एल्बम"></div>
+
+            <div class="album-page-dots" id="album-page-dots" aria-label="एल्बम पेज चुनें"></div>
+          </div>
 
           <div class="album-pagination" id="album-pagination">
             <button type="button" id="album-page-prev-btn" class="btn btn-ghost btn-sm">
-              ◀ पिछला पेज
+              ◀ पिछला पन्ना
             </button>
-            <span class="hud-pill" id="album-page-info">पेज 1 / 6</span>
+            <span class="hud-pill" id="album-page-info">एल्बम स्प्रेड 1 / 6</span>
             <button type="button" id="album-page-next-btn" class="btn btn-ghost btn-sm">
-              अगला पेज ▶
+              अगला पन्ना ▶
             </button>
           </div>
         </div>
@@ -6817,16 +7632,67 @@
           type="button"
           id="lightbox-prev-btn"
           class="album-nav-arrow prev"
-          aria-label="पिछली तस्वीर"
+          aria-label="पिछला पन्ना"
         >
           ‹
         </button>
-        <img id="lightbox-img" class="album-lightbox-img" alt="बड़ी स्क्रीन तस्वीर" />
+        <div class="spotlight-book-spread lightbox-book-spread" id="lightbox-book-spread">
+          <div class="book-leaf book-leaf-left" id="lightbox-left-leaf" title="पिछला पन्ना देखने के लिए क्लिक करें">
+            <span class="book-ribbon-mark" aria-hidden="true"></span>
+            <div class="book-leaf-crest">Soni • 22nd Birthday Book</div>
+            <div class="book-prev-peek-wrap">
+              <img
+                id="lightbox-prev-peek-img"
+                class="book-prev-peek-img"
+                alt="पिछला पन्ना झलक"
+                decoding="async"
+              />
+            </div>
+            <p class="book-leaf-quote" id="lightbox-quote">
+              “हर पन्ने पर आपकी मुस्कान और प्यारी यादें सजी हैं ✨💖”
+            </p>
+            <div class="book-leaf-footer">
+              <span id="lightbox-left-page-no">पन्ना 1</span>
+              <span>🌹</span>
+            </div>
+          </div>
+          <div class="book-leaf book-leaf-right" id="lightbox-right-leaf">
+            <div class="book-photo-header">
+              <span id="lightbox-right-caption">अनमोल याद #1</span>
+              <span class="album-counter-badge" id="lightbox-badge-counter">1 / 46</span>
+            </div>
+            <div class="book-photo-mat lightbox-photo-mat">
+              <img id="lightbox-img" class="album-lightbox-img" alt="बड़ी स्क्रीन तस्वीर" />
+            </div>
+            <div class="book-leaf-footer" style="margin-top: 0.4rem">
+              <span>📖 सोनी की यादों की किताब</span>
+              <span id="lightbox-right-page-no">पन्ना 2</span>
+            </div>
+          </div>
+          <div class="book-leaf-spine" aria-hidden="true"></div>
+          <div class="book-turn-shadow" aria-hidden="true"></div>
+          <div class="book-turn-overlay" id="lightbox-turn-overlay" aria-hidden="true">
+            <div class="book-turn-face book-turn-front">
+              <div class="book-turn-mat">
+                <img id="lightbox-turn-front-img" class="book-turn-img" alt="" decoding="async" />
+              </div>
+              <div class="book-turn-sheen"></div>
+            </div>
+            <div class="book-turn-face book-turn-back">
+              <div class="book-turn-back-deco">
+                <span>📖</span>
+                <strong>Soni’s Photo Book</strong>
+                <small>🌹 22वाँ जन्मदिन एल्बम</small>
+              </div>
+              <div class="book-turn-sheen"></div>
+            </div>
+          </div>
+        </div>
         <button
           type="button"
           id="lightbox-next-btn"
           class="album-nav-arrow next"
-          aria-label="अगली तस्वीर"
+          aria-label="अगला पन्ना"
         >
           ›
         </button>
@@ -7793,6 +8659,46 @@
             gain.connect(ctx.destination);
             osc.start(now);
             osc.stop(now + 0.1);
+          }
+
+          playPageFlipSound() {
+            try {
+              const ctx = this.ensureAudioContext();
+              if (!ctx || typeof ctx.createBuffer !== "function") {
+                return this.playPopSound();
+              }
+              const duration = 0.16;
+              const sampleRate = ctx.sampleRate || 44100;
+              const length = Math.max(1, Math.floor(sampleRate * duration));
+              if (!this.pageNoiseBuffer || this.pageNoiseBuffer.length !== length) {
+                const buf = ctx.createBuffer(1, length, sampleRate);
+                const data = buf.getChannelData(0);
+                for (let i = 0; i < length; i++) {
+                  const env = Math.sin((Math.PI * i) / length);
+                  data[i] = (Math.random() * 2 - 1) * env;
+                }
+                this.pageNoiseBuffer = buf;
+              }
+              const src = ctx.createBufferSource();
+              src.buffer = this.pageNoiseBuffer;
+              const filter = ctx.createBiquadFilter();
+              const now = ctx.currentTime;
+              filter.type = "bandpass";
+              filter.Q.setValueAtTime(1.1, now);
+              filter.frequency.setValueAtTime(850, now);
+              filter.frequency.exponentialRampToValueAtTime(2400, now + duration);
+              const gain = ctx.createGain();
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.linearRampToValueAtTime(0.085, now + 0.035);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+              src.connect(filter);
+              filter.connect(gain);
+              gain.connect(ctx.destination);
+              src.start(now);
+              src.stop(now + duration);
+            } catch {
+              this.playPopSound();
+            }
           }
 
           playWinFanfare() {
@@ -11710,6 +12616,15 @@
           const downloadVideoBtn = document.getElementById("download-video-btn");
 
           const spotlightStage = document.getElementById("album-spotlight-stage");
+          const bookSpreadEl = document.getElementById("spotlight-book-spread");
+          const bookLeftLeaf = document.getElementById("book-leaf-left");
+          const bookRightLeaf = document.getElementById("book-leaf-right");
+          const bookPrevPeekImg = document.getElementById("book-prev-peek-img");
+          const bookLeafQuote = document.getElementById("book-leaf-quote");
+          const bookLeftPageNo = document.getElementById("book-left-page-no");
+          const bookRightPageNo = document.getElementById("book-right-page-no");
+          const bookRightCaption = document.getElementById("book-right-caption");
+          const bookTurnFrontImg = document.getElementById("book-turn-front-img");
           const spotlightImg = document.getElementById("album-spotlight-img");
           const spotlightTitle = document.getElementById("album-spotlight-title");
           const counterBadge = document.getElementById("album-counter-badge");
@@ -11722,6 +12637,9 @@
           const totalCountEl = document.getElementById("album-total-count");
           const toggleAllBtn = document.getElementById("album-toggle-all-btn");
           const thumbsGrid = document.getElementById("album-thumbs-grid");
+          const bookEl = document.getElementById("album-book");
+          const spreadLabelEl = document.getElementById("album-book-spread-label");
+          const pageDotsEl = document.getElementById("album-page-dots");
           const paginationEl = document.getElementById("album-pagination");
           const pagePrevBtn = document.getElementById("album-page-prev-btn");
           const pageInfoEl = document.getElementById("album-page-info");
@@ -11729,6 +12647,15 @@
 
           const lightbox = document.getElementById("album-lightbox");
           const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+          const lightboxBookSpread = document.getElementById("lightbox-book-spread");
+          const lightboxLeftLeaf = document.getElementById("lightbox-left-leaf");
+          const lightboxPrevPeekImg = document.getElementById("lightbox-prev-peek-img");
+          const lightboxQuote = document.getElementById("lightbox-quote");
+          const lightboxLeftPageNo = document.getElementById("lightbox-left-page-no");
+          const lightboxRightPageNo = document.getElementById("lightbox-right-page-no");
+          const lightboxRightCaption = document.getElementById("lightbox-right-caption");
+          const lightboxBadgeCounter = document.getElementById("lightbox-badge-counter");
+          const lightboxTurnFrontImg = document.getElementById("lightbox-turn-front-img");
           const lightboxImg = document.getElementById("lightbox-img");
           const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
           const lightboxNextBtn = document.getElementById("lightbox-next-btn");
@@ -11804,7 +12731,20 @@
           let currentPage = 0;
           let showAll = false;
           let renderedRangeKey = "";
+          let lastPageRendered = -1;
+          let flipDir = "";
           let slideshowTimer = null;
+
+          const POLAROID_NOTES = [
+            "सोनी की मुस्कान",
+            "प्यारा सा पल",
+            "अनमोल याद",
+            "ख़ुशियों की चमक",
+            "दिल के करीब",
+            "सुनहरा लम्हा",
+            "बर्थडे क्वीन",
+            "ख़ास तस्वीर",
+          ];
 
           function updateActiveThumbHighlight() {
             const btns = thumbsGrid.querySelectorAll(".album-thumb-btn");
@@ -11814,19 +12754,129 @@
             });
           }
 
+          function renderPageDots() {
+            if (!pageDotsEl) return;
+            pageDotsEl.classList.toggle("hidden", showAll || totalPages <= 1);
+            if (showAll) return;
+            if (pageDotsEl.children.length !== totalPages) {
+              pageDotsEl.innerHTML = "";
+              for (let p = 0; p < totalPages; p++) {
+                const startN = p * pageSize + 1;
+                const endN = Math.min(total, (p + 1) * pageSize);
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "album-page-chip";
+                chip.textContent = `${startN}–${endN}`;
+                chip.setAttribute("aria-label", `एल्बम पेज ${p + 1} (${startN} से ${endN})`);
+                chip.addEventListener("click", () => {
+                  if (p === currentPage) return;
+                  flipDir = p > currentPage ? "next" : "prev";
+                  currentPage = p;
+                  celebration.playPopSound();
+                  renderThumbs();
+                });
+                pageDotsEl.appendChild(chip);
+              }
+            }
+            Array.from(pageDotsEl.children).forEach((chip, p) => {
+              chip.classList.toggle("active-page", p === currentPage);
+            });
+          }
+
+          function createPolaroidCard(idx) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "album-thumb-btn";
+            if (idx === activeIdx) btn.classList.add("active-thumb");
+            btn.dataset.albumIdx = String(idx);
+            btn.setAttribute("aria-label", `एल्बम तस्वीर #${idx + 1} देखें`);
+
+            const tape = document.createElement("span");
+            tape.className = "album-thumb-tape";
+            tape.setAttribute("aria-hidden", "true");
+
+            const imgWrap = document.createElement("div");
+            imgWrap.className = "album-thumb-img-wrap";
+
+            const img = document.createElement("img");
+            img.className = "album-thumb-img";
+            img.decoding = "async";
+            img.loading = "lazy";
+            img.alt = `सोनी की यादगार तस्वीर #${idx + 1}`;
+            img.src = getAlbumUrl(idx);
+            imgWrap.appendChild(img);
+
+            const caption = document.createElement("div");
+            caption.className = "album-thumb-caption";
+
+            const note = document.createElement("span");
+            note.textContent = `${POLAROID_NOTES[idx % POLAROID_NOTES.length]} 💖`;
+
+            const badge = document.createElement("span");
+            badge.className = "album-thumb-num";
+            badge.textContent = `#${idx + 1}`;
+
+            caption.append(note, badge);
+            btn.append(tape, imgWrap, caption);
+            btn.addEventListener("click", () => {
+              const alreadySelected = activeIdx === idx;
+              celebration.playPopSound();
+              showPhoto(idx, false);
+              if (alreadySelected) {
+                openLightbox();
+              }
+            });
+            return btn;
+          }
+
+          function buildBookPage(pageTitle, fromIdx, toIdx) {
+            const page = document.createElement("div");
+            page.className = "album-book-page";
+
+            const header = document.createElement("div");
+            header.className = "album-page-header";
+            const leftSpan = document.createElement("span");
+            leftSpan.textContent = pageTitle;
+            const rightSpan = document.createElement("span");
+            rightSpan.textContent = `फ़ोटो ${fromIdx + 1}–${toIdx}`;
+            header.append(leftSpan, rightSpan);
+
+            const innerGrid = document.createElement("div");
+            innerGrid.className = "album-page-grid";
+            for (let idx = fromIdx; idx < toIdx; idx++) {
+              innerGrid.appendChild(createPolaroidCard(idx));
+            }
+            page.append(header, innerGrid);
+            return page;
+          }
+
           function renderThumbs() {
             const start = showAll ? 0 : currentPage * pageSize;
             const end = showAll ? total : Math.min(total, start + pageSize);
-            const nextRangeKey = `${start}:${end}`;
+            const nextRangeKey = `${showAll ? "wall" : "book"}:${start}:${end}`;
+
+            thumbsGrid.classList.toggle("wall-mode", showAll);
+            thumbsGrid.classList.toggle("has-spine", !showAll);
+
+            if (spreadLabelEl) {
+              if (showAll) {
+                spreadLabelEl.textContent = `पोलरॉइड वॉल (सभी ${total} तस्वीरें)`;
+              } else {
+                const leftPageNo = currentPage * 2 + 1;
+                const rightPageNo = currentPage * 2 + 2;
+                spreadLabelEl.textContent = `एल्बम पन्ना ${leftPageNo}–${rightPageNo}`;
+              }
+            }
 
             if (paginationEl) {
               paginationEl.classList.toggle("hidden", showAll || totalPages <= 1);
             }
             if (pageInfoEl) {
-              pageInfoEl.textContent = `पेज ${currentPage + 1} / ${totalPages}`;
+              pageInfoEl.textContent = `एल्बम स्प्रेड ${currentPage + 1} / ${totalPages}`;
             }
             if (pagePrevBtn) pagePrevBtn.disabled = currentPage <= 0;
             if (pageNextBtn) pageNextBtn.disabled = currentPage >= totalPages - 1;
+            renderPageDots();
 
             if (renderedRangeKey === nextRangeKey) {
               updateActiveThumbHighlight();
@@ -11835,50 +12885,144 @@
             renderedRangeKey = nextRangeKey;
             thumbsGrid.innerHTML = "";
 
-            const frag = document.createDocumentFragment();
-            for (let idx = start; idx < end; idx++) {
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "album-thumb-btn";
-              if (idx === activeIdx) btn.classList.add("active-thumb");
-              btn.dataset.albumIdx = String(idx);
-              btn.setAttribute("aria-label", `यादगार तस्वीर #${idx + 1} देखें`);
-
-              const img = document.createElement("img");
-              img.className = "album-thumb-img";
-              img.decoding = "async";
-              img.loading = "lazy";
-              img.alt = `सोनी की यादगार तस्वीर #${idx + 1}`;
-              img.src = getAlbumUrl(idx);
-
-              const badge = document.createElement("span");
-              badge.className = "album-thumb-num";
-              badge.textContent = `#${idx + 1}`;
-
-              btn.append(img, badge);
-              btn.addEventListener("click", () => {
-                celebration.playPopSound();
-                showPhoto(idx, false);
-              });
-              frag.appendChild(btn);
+            if (!showAll) {
+              const splitPoint = Math.min(end, start + 4);
+              const leftNo = currentPage * 2 + 1;
+              const rightNo = currentPage * 2 + 2;
+              const frag = document.createDocumentFragment();
+              frag.appendChild(buildBookPage(`📖 पन्ना ${leftNo}`, start, splitPoint));
+              if (splitPoint < end) {
+                frag.appendChild(buildBookPage(`📖 पन्ना ${rightNo}`, splitPoint, end));
+              }
+              thumbsGrid.appendChild(frag);
+            } else {
+              const frag = document.createDocumentFragment();
+              for (let idx = start; idx < end; idx++) {
+                frag.appendChild(createPolaroidCard(idx));
+              }
+              thumbsGrid.appendChild(frag);
             }
-            thumbsGrid.appendChild(frag);
+
+            if (lastPageRendered !== -1 && lastPageRendered !== currentPage && !showAll) {
+              thumbsGrid.classList.remove("flip-next", "flip-prev");
+              void thumbsGrid.offsetWidth;
+              thumbsGrid.classList.add(flipDir === "prev" ? "flip-prev" : "flip-next");
+            }
+            lastPageRendered = currentPage;
+            flipDir = "";
           }
 
-          function showPhoto(idx, syncPage = true) {
-            activeIdx = ((idx % total) + total) % total;
+          const BOOK_QUOTES = [
+            "“हर पन्ने पर आपकी मुस्कान और प्यारी यादें सजी हैं ✨💖”",
+            "“वक्त के साथ तस्वीरें नहीं बदलतीं, बस यादें और हसीन हो जाती हैं 🌹”",
+            "“12 दिसंबर 2004 से शुरू हुआ यह सफ़र हमेशा ख़ुशियों से जगमगाए 👑”",
+            "“सादगी, अपनापन और हँसी — यही सोनी की सबसे बड़ी ख़ूबसूरती है 💛”",
+            "“किताब के हर पन्ने में दुआ है कि आपका हर दिन मुस्कुराता रहे 🌸”",
+            "“इन अनमोल तस्वीरों की तरह आपकी ज़िंदगी भी हमेशा रंगीन रहे 🎂✨”",
+          ];
+          let prevSpotlightIdx = -1;
+          let bookTurnClearTimer = null;
+          let lightboxTurnClearTimer = null;
+
+          function triggerBookTurnAnim(direction, turnSrcUrl) {
+            if (!bookSpreadEl) return;
+            if (bookTurnFrontImg && turnSrcUrl) {
+              bookTurnFrontImg.src = turnSrcUrl;
+            }
+            window.clearTimeout(bookTurnClearTimer);
+            bookSpreadEl.classList.remove("turning-next", "turning-prev");
+            void bookSpreadEl.offsetWidth;
+            bookSpreadEl.classList.add(
+              direction === "prev" ? "turning-prev" : "turning-next",
+            );
+            bookTurnClearTimer = window.setTimeout(() => {
+              bookSpreadEl.classList.remove("turning-next", "turning-prev");
+            }, 720);
+          }
+
+          function syncLightboxBook(dir = "", turnSrcUrl = "") {
+            if (!lightboxImg) return;
             const url = getAlbumUrl(activeIdx);
+            const peekIdx = (activeIdx - 1 + total) % total;
+            lightboxImg.src = url;
+            if (lightboxPrevPeekImg) lightboxPrevPeekImg.src = getAlbumUrl(peekIdx);
+            if (lightboxQuote) lightboxQuote.textContent = BOOK_QUOTES[activeIdx % BOOK_QUOTES.length];
+            if (lightboxLeftPageNo) lightboxLeftPageNo.textContent = `पन्ना ${activeIdx * 2 + 1}`;
+            if (lightboxRightPageNo) lightboxRightPageNo.textContent = `पन्ना ${activeIdx * 2 + 2}`;
+            if (lightboxRightCaption) lightboxRightCaption.textContent = `अनमोल याद #${activeIdx + 1}`;
+            if (lightboxBadgeCounter) lightboxBadgeCounter.textContent = `${activeIdx + 1} / ${total}`;
+            if (lightboxCounter) lightboxCounter.textContent = `${activeIdx + 1} / ${total}`;
+            if (lightboxBookSpread) {
+              window.clearTimeout(lightboxTurnClearTimer);
+              lightboxBookSpread.classList.remove("turning-next", "turning-prev");
+              if (dir) {
+                if (lightboxTurnFrontImg && turnSrcUrl) {
+                  lightboxTurnFrontImg.src = turnSrcUrl;
+                }
+                void lightboxBookSpread.offsetWidth;
+                lightboxBookSpread.classList.add(
+                  dir === "prev" ? "turning-prev" : "turning-next",
+                );
+                lightboxTurnClearTimer = window.setTimeout(() => {
+                  lightboxBookSpread.classList.remove("turning-next", "turning-prev");
+                }, 720);
+              }
+            }
+          }
+
+          function showPhoto(idx, syncPage = true, turnDir = "") {
+            const nextIdx = ((idx % total) + total) % total;
+            const outgoingIdx = prevSpotlightIdx;
+            let resolvedDir = turnDir;
+            if (!resolvedDir && outgoingIdx !== -1 && outgoingIdx !== nextIdx) {
+              resolvedDir =
+                nextIdx > outgoingIdx && !(outgoingIdx === total - 1 && nextIdx === 0)
+                  ? "next"
+                  : nextIdx === 0 && outgoingIdx === total - 1
+                    ? "next"
+                    : "prev";
+            }
+            const url = getAlbumUrl(nextIdx);
+            const turnSrcUrl = resolvedDir
+              ? resolvedDir === "prev"
+                ? url
+                : getAlbumUrl(outgoingIdx >= 0 ? outgoingIdx : nextIdx)
+              : "";
+            if (resolvedDir) {
+              triggerBookTurnAnim(resolvedDir, turnSrcUrl);
+            }
+            prevSpotlightIdx = nextIdx;
+            activeIdx = nextIdx;
             spotlightImg.src = url;
+            if (bookPrevPeekImg) {
+              const peekIdx = (activeIdx - 1 + total) % total;
+              bookPrevPeekImg.src = getAlbumUrl(peekIdx);
+            }
+            if (bookLeafQuote) {
+              bookLeafQuote.textContent = BOOK_QUOTES[activeIdx % BOOK_QUOTES.length];
+            }
+            if (bookLeftPageNo) {
+              bookLeftPageNo.textContent = `पन्ना ${activeIdx * 2 + 1}`;
+            }
+            if (bookRightPageNo) {
+              bookRightPageNo.textContent = `पन्ना ${activeIdx * 2 + 2}`;
+            }
+            if (bookRightCaption) {
+              bookRightCaption.textContent = `अनमोल पल #${activeIdx + 1}`;
+            }
             if (counterBadge) counterBadge.textContent = `${activeIdx + 1} / ${total}`;
             if (spotlightTitle) spotlightTitle.textContent = `सोनी की यादगार तस्वीर #${activeIdx + 1}`;
 
-            if (lightbox && !lightbox.classList.contains("hidden") && lightboxImg) {
-              lightboxImg.src = url;
-              if (lightboxCounter) lightboxCounter.textContent = `${activeIdx + 1} / ${total}`;
+            if (lightbox && !lightbox.classList.contains("hidden")) {
+              syncLightboxBook(resolvedDir, turnSrcUrl);
             }
 
             if (syncPage && !showAll) {
-              currentPage = Math.floor(activeIdx / pageSize);
+              const nextPage = Math.floor(activeIdx / pageSize);
+              if (nextPage !== currentPage) {
+                flipDir = nextPage > currentPage ? "next" : "prev";
+              }
+              currentPage = nextPage;
             }
             renderThumbs();
           }
@@ -11907,8 +13051,7 @@
 
           function openLightbox() {
             if (!lightbox || !lightboxImg) return;
-            lightboxImg.src = getAlbumUrl(activeIdx);
-            if (lightboxCounter) lightboxCounter.textContent = `${activeIdx + 1} / ${total}`;
+            syncLightboxBook("");
             lightbox.classList.remove("hidden");
             celebration.playPopSound();
           }
@@ -11918,33 +13061,69 @@
             lightbox.classList.add("hidden");
           }
 
+          const flipSfx = () => {
+            if (typeof celebration.playPageFlipSound === "function") {
+              celebration.playPageFlipSound();
+            } else {
+              celebration.playPopSound();
+            }
+          };
+
           if (prevBtn) {
             prevBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              celebration.playPopSound();
-              showPhoto(activeIdx - 1, true);
+              flipSfx();
+              showPhoto(activeIdx - 1, true, "prev");
             });
           }
 
           if (nextBtn) {
             nextBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              celebration.playPopSound();
-              showPhoto(activeIdx + 1, true);
+              flipSfx();
+              showPhoto(activeIdx + 1, true, "next");
+            });
+          }
+
+          if (bookLeftLeaf) {
+            bookLeftLeaf.addEventListener("click", (e) => {
+              e.stopPropagation();
+              flipSfx();
+              showPhoto(activeIdx - 1, true, "prev");
+            });
+          }
+
+          if (bookRightLeaf) {
+            bookRightLeaf.addEventListener("click", (e) => {
+              e.stopPropagation();
+              openLightbox();
             });
           }
 
           if (spotlightStage) {
-            spotlightStage.addEventListener("click", (e) => {
-              if (e.target.closest(".album-nav-arrow")) return;
-              openLightbox();
-            });
-            spotlightStage.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                openLightbox();
-              }
-            });
+            let stageTouchX = 0;
+            spotlightStage.addEventListener(
+              "touchstart",
+              (e) => {
+                if (e.touches && e.touches[0]) stageTouchX = e.touches[0].clientX;
+              },
+              { passive: true },
+            );
+            spotlightStage.addEventListener(
+              "touchend",
+              (e) => {
+                if (!e.changedTouches || !e.changedTouches[0]) return;
+                const dx = e.changedTouches[0].clientX - stageTouchX;
+                if (dx < -42) {
+                  flipSfx();
+                  showPhoto(activeIdx + 1, true, "next");
+                } else if (dx > 42) {
+                  flipSfx();
+                  showPhoto(activeIdx - 1, true, "prev");
+                }
+              },
+              { passive: true },
+            );
           }
 
           if (openLightboxBtn) {
@@ -11970,7 +13149,7 @@
             toggleAllBtn.addEventListener("click", () => {
               showAll = !showAll;
               toggleAllBtn.textContent = showAll
-                ? "📑 पेज व्यू (8 प्रति पेज)"
+                ? "📖 एल्बम बुक व्यू (8 प्रति स्प्रेड)"
                 : `🖼️ सभी ${total} एक साथ देखें`;
               celebration.playPopSound();
               renderThumbs();
@@ -11980,8 +13159,9 @@
           if (pagePrevBtn) {
             pagePrevBtn.addEventListener("click", () => {
               if (currentPage > 0) {
+                flipDir = "prev";
                 currentPage -= 1;
-                celebration.playPopSound();
+                flipSfx();
                 renderThumbs();
               }
             });
@@ -11990,11 +13170,42 @@
           if (pageNextBtn) {
             pageNextBtn.addEventListener("click", () => {
               if (currentPage < totalPages - 1) {
+                flipDir = "next";
                 currentPage += 1;
-                celebration.playPopSound();
+                flipSfx();
                 renderThumbs();
               }
             });
+          }
+
+          if (bookEl) {
+            let bookTouchX = 0;
+            bookEl.addEventListener(
+              "touchstart",
+              (e) => {
+                if (e.touches && e.touches[0]) bookTouchX = e.touches[0].clientX;
+              },
+              { passive: true },
+            );
+            bookEl.addEventListener(
+              "touchend",
+              (e) => {
+                if (showAll || !e.changedTouches || !e.changedTouches[0]) return;
+                const dx = e.changedTouches[0].clientX - bookTouchX;
+                if (dx < -48 && currentPage < totalPages - 1) {
+                  flipDir = "next";
+                  currentPage += 1;
+                  flipSfx();
+                  renderThumbs();
+                } else if (dx > 48 && currentPage > 0) {
+                  flipDir = "prev";
+                  currentPage -= 1;
+                  flipSfx();
+                  renderThumbs();
+                }
+              },
+              { passive: true },
+            );
           }
 
           if (lightboxCloseBtn) {
@@ -12003,15 +13214,22 @@
 
           if (lightboxPrevBtn) {
             lightboxPrevBtn.addEventListener("click", () => {
-              celebration.playPopSound();
-              showPhoto(activeIdx - 1, true);
+              flipSfx();
+              showPhoto(activeIdx - 1, true, "prev");
             });
           }
 
           if (lightboxNextBtn) {
             lightboxNextBtn.addEventListener("click", () => {
-              celebration.playPopSound();
-              showPhoto(activeIdx + 1, true);
+              flipSfx();
+              showPhoto(activeIdx + 1, true, "next");
+            });
+          }
+
+          if (lightboxLeftLeaf) {
+            lightboxLeftLeaf.addEventListener("click", () => {
+              flipSfx();
+              showPhoto(activeIdx - 1, true, "prev");
             });
           }
 
@@ -12052,7 +13270,8 @@
                 if (!e.changedTouches || !e.changedTouches[0]) return;
                 const dx = e.changedTouches[0].clientX - touchStartX;
                 if (Math.abs(dx) > 45) {
-                  showPhoto(activeIdx + (dx < 0 ? 1 : -1), true);
+                  const dir = dx < 0 ? "next" : "prev";
+                  showPhoto(activeIdx + (dx < 0 ? 1 : -1), true, dir);
                 }
               },
               { passive: true },
@@ -12061,8 +13280,8 @@
             document.addEventListener("keydown", (e) => {
               if (lightbox.classList.contains("hidden")) return;
               if (e.key === "Escape") closeLightbox();
-              else if (e.key === "ArrowLeft") showPhoto(activeIdx - 1, true);
-              else if (e.key === "ArrowRight") showPhoto(activeIdx + 1, true);
+              else if (e.key === "ArrowLeft") showPhoto(activeIdx - 1, true, "prev");
+              else if (e.key === "ArrowRight") showPhoto(activeIdx + 1, true, "next");
             });
           }
 
